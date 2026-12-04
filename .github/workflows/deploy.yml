@@ -12,8 +12,15 @@ jobs:
       group: ${{ github.workflow }}-${{ github.ref }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: true
+
+      - name: Init submodules (with retry)
+        run: |
+          for i in 1 2 3 4 5; do
+            git submodule sync && git submodule update --init --depth=1 && exit 0
+            echo "Submodule init failed (attempt $i/5), retrying in 10s..."
+            sleep 10
+          done
+          exit 1
 
       - name: Prepare SSH
         run: |
