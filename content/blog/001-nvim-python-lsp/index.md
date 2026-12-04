@@ -1,12 +1,12 @@
----
-title: "Neovim Python LSP setup"
-date: "2025-03-04"
-lastmod: "2026-11-05"
-summary: "My take on a sane Neovim LSP and static type checker configuration."
-description: "My take on a sane Neovim configuration with a LSP and a static type checker for a Python Developer."
-toc: true 
-tags: ["Neovim", "Python", "LSP"]
----
++++
+title = "Neovim Python LSP setup"
+date = 2025-03-04
+updated = 2026-11-05
+description = "My take on a sane Neovim configuration with a LSP and a static type checker for a Python Developer."
+
+[taxonomies]
+tags = ["Neovim", "Python", "LSP"]
++++
 
 > **WARNING: this post might be a water under the bridge!**
 >
@@ -14,7 +14,7 @@ tags: ["Neovim", "Python", "LSP"]
 > initially written, and keeping the text up to date is becoming too exhausting (though I try to). Therefore, check
 > the last update time before following any of below instructions.
 >
-> **Last modified:** {{< lastmod >}}
+> **Last modified:** {{ <lastmod date={page.updated} format={config.extra.date_format} /> }}
 
 As a dedicated Python Developer I want to be productive and write reliable code. To some point this could be assured by
 various programming tools, such as linters, formatters, type checkers, and LSP servers. Most modern IDEs offer
@@ -144,7 +144,7 @@ Now we need to configure Neovim to use the preferred LSP. This can be achieved p
 This plugin provides basic configurations for various LSP servers.
 
 I have it set up just as any other plugin in it's own dedicated script:
-```lua
+```lua,linenos
 {
     "neovim/nvim-lspconfig",
     config = function()
@@ -194,7 +194,7 @@ long error message.
 The following Lua code will execute each time any LSP attaches the current buffer. Keep in mind while all these actions
 are not `pylsp`-specific, some LSP implementations might not have them.
 
-```lua
+```lua,linenos
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('UserLspConfig', {}),
   callback = function(ev)
@@ -238,7 +238,7 @@ LSP.
 
 First of all, we need [nvim-cmp](https://github.com/hrsh7th/nvim-cmp) Neovim plugin enhancing built-in completion
 capabilities. Here is my `nvim-cmp` configuration:
-```lua
+```lua,linenos
 {
     "hrsh7th/nvim-cmp",
     dependencies = {
@@ -285,7 +285,7 @@ Now we need `pylsp` to provide Neovim with new completion options. To do that we
 `pylsp` about Neovim's completion capabilities. The following code is an extended version of
 [previously shown](#lspconfig-setup) `lspconfig` setup (I've highlighted changes for you):
 
-```lua {hl_lines=[4, 11, "15-19"]}
+```lua,linenos,hl_lines=4 11 15-19
 {
     "neovim/nvim-lspconfig",
     config = function()

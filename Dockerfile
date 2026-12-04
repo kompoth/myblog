@@ -1,6 +1,7 @@
-FROM hugomods/hugo:exts AS builder
+FROM ghcr.io/getzola/zola:v0.23.6 AS builder
 COPY . /src
-RUN hugo --minify
+WORKDIR /src
+RUN ["/zola", "build"]
 
-FROM hugomods/hugo:nginx
-COPY --from=builder /src/public /site
+FROM nginx:alpine
+COPY --from=builder /src/public /usr/share/nginx/html

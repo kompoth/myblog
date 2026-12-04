@@ -1,15 +1,12 @@
----
-title: "GoAccess setup for Nginx sites"
-date: "2025-06-15"
-summary: "On my GoAccess setup for Nginx sites."
-description: "On my GoAccess setup for Nginx sites."
-toc: true 
-readTime: true
-autonumber: false 
-tags: ["Linux", "Nginx", "logs", "metrics"]
-showTags: false
-draft: true
----
++++
+title = "GoAccess setup for Nginx sites"
+date = 2025-06-15
+description = "On my GoAccess setup for Nginx sites."
+draft = true
+
+[taxonomies]
+tags = ["Linux", "Nginx", "logs", "metrics"]
++++
 
 This post is a straightforward technical description of my [GoAccess](https://goaccess.io/) setup. GoAccess is a neat tool to monitor visits to your pages without deploying
 complex metrics and log parsing systems. GoAccess reports are pretty, detailed and clear. The problem is it's not a plug-and-play utility, like [Dozzle](https://dozzle.dev/)

@@ -1,0 +1,3 @@
+{% component lastmod(date: string, format: string = "%Y-%m-%d") -%}
+{{ date | date(format=format) }}
+{%- endcomponent %}

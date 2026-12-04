@@ -1,6 +1,4 @@
 *.xcf
-resources/_gen/*
 
-# Hugo artifacts
-.hugo_build.lock
+# Zola artifacts
 public

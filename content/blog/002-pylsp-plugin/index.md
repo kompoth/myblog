@@ -1,15 +1,12 @@
----
-title: "Custom pylsp plugin"
-date: "2025-04-15"
-summary: "On creating custom pylsp plugins."
-description: "On creating custom pylsp plugins."
-toc: true 
-readTime: true
-autonumber: false 
-tags: ["Neovim", "Python", "LSP"]
-showTags: false
-draft: true
----
++++
+title = "Custom pylsp plugin"
+date = 2025-04-15
+description = "On creating custom pylsp plugins."
+draft = true
+
+[taxonomies]
+tags = ["Neovim", "Python", "LSP"]
++++
 
 In the previous post I mentioned `python-lsp-server` plugin system. This feature is one of the reasons why I like
 `pylsp` and use it together with much faster Ruff language server. Plugins make `pylsp` very flexible and easily
@@ -125,7 +122,7 @@ You'll probably want to see tracebacks and log messages from `pylsp` and our plu
 call in your preferred LSP client, be it Neovim or some IDE. Just make sure it is called with
 `-vv --log-file /tmp/pylsp.log`. E.g. for Neovim with `lspconfig` configuration would look like this:
 
-```lua {hl_lines=[7]}
+```lua,hl_lines=7
 {
     "neovim/nvim-lspconfig",
     config = function()
@@ -203,7 +200,7 @@ With this `pylsp` will find the plugin in its environment and will recognise hoo
 
 Finally, we need to enable the plugin in `pylsp` configuration. With Neovim and `lspconfig`:
 
-```lua {hl_lines=[9]}
+```lua,hl_lines=9
 {
     "neovim/nvim-lspconfig",
     config = function()

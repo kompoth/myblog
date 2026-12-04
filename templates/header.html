@@ -1,0 +1,9 @@
+<header>
+  <a href="{{ get_url(path="@/_index.md", lang=lang) }}" class="title">
+    <h1>{{ config.title }}</h1>
+  </a>
+  <nav class="main-nav" aria-label="{{ trans(key="site", lang=lang)}}">
+    {%- include "nav.html" %}
+    {%- include "language_switcher.html" %}
+  </nav>
+</header>
